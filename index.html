@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LIBERELA — Lencería sin costuras | Comodidad que se siente como una segunda piel</title>
+  <meta name="description" content="Descubre LIBERELA (liberela.pe): brasieres y tops sin aros ni costuras, invisibles bajo la ropa. Tallas de la S a la 2XL con envíos a todo el Perú." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS v3 CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F4',
+            surface: '#FFFFFF',
+            borderSubtle: '#EAE2DA',
+            charcoal: '#231F1D',
+            taupe: '#8C6F5D',
+            sand: '#C8B6A6',
+            softSand: '#EFE9E2',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(35, 31, 29, 0.06)',
+            card: '0 18px 40px -15px rgba(35, 31, 29, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-cream text-charcoal font-sans antialiased selection:bg-sand/40 selection:text-charcoal">
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" class="md:hidden p-2 -ml-2 text-charcoal hover:text-taupe transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5M3.75 12h16.5M3.75 16.5h12" />
+          </svg>
+        </button>
+
+        <!-- Brand Logo -->
+        <a href="#inicio" class="font-serif text-2xl sm:text-3xl tracking-[0.22em] font-medium text-charcoal uppercase">
+          LIBERELA
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-9 text-sm font-medium tracking-wide text-charcoal/80">
+          <a href="#coleccion" class="nav-link hover:text-taupe transition-colors">Colección</a>
+          <a href="#promos" class="nav-link hover:text-taupe transition-colors">Promos</a>
+          <button type="button" data-open-size-guide class="nav-link hover:text-taupe transition-colors cursor-pointer">Guía de Tallas</button>
+          <a href="#pagos" class="nav-link hover:text-taupe transition-colors">Pagos</a>
+        </nav>
+
+        <!-- Cart Button -->
+        <button id="open-cart-btn" type="button" aria-label="Abrir carrito de compras" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-borderSubtle bg-surface/80 hover:bg-surface hover:border-taupe/50 transition-all shadow-sm">
+          <svg class="w-5 h-5 text-charcoal" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z" />
+          </svg>
+          <span class="hidden sm:inline text-xs font-medium uppercase tracking-wider">Bolsa</span>
+          <span id="cart-count-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[11px] font-semibold rounded-full bg-charcoal text-white transition-transform">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-surface/95 backdrop-blur-md border-b border-borderSubtle">
+      <div class="px-6 py-5 space-y-4 text-sm font-medium">
+        <a href="#coleccion" class="block py-1 text-charcoal hover:text-taupe mobile-nav-link">Colección</a>
+        <a href="#promos" class="block py-1 text-charcoal hover:text-taupe mobile-nav-link">Promos</a>
+        <button type="button" data-open-size-guide class="block w-full text-left py-1 text-charcoal hover:text-taupe mobile-nav-link">Guía de Tallas</button>
+        <a href="#pagos" class="block py-1 text-charcoal hover:text-taupe mobile-nav-link">Pagos</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="inicio" class="hero-editorial-bg relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
+      <!-- Organic Paper / Grain SVG Texture Overlay -->
+      <div class="hero-grain pointer-events-none fixed sm:absolute inset-0 z-0" aria-hidden="true"></div>
+
+      <!-- Subtle decorative diffused glow behind arch -->
+      <div class="pointer-events-none absolute top-1/4 right-[6%] w-[460px] h-[460px] rounded-full bg-[#E8DDD2]/70 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-0 -left-24 w-[360px] h-[360px] rounded-full bg-sand/20 blur-3xl"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          <!-- Left Editorial Copy -->
+          <div class="lg:col-span-6 space-y-7 text-center lg:text-left">
+            <div class="hero-stagger hero-stagger-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/75 backdrop-blur-sm border border-borderSubtle text-xs uppercase tracking-[0.22em] text-taupe font-medium shadow-sm">
+              <span>Nueva Colección</span>
+              <span class="w-1 h-1 rounded-full bg-taupe"></span>
+              <span>Perú</span>
+            </div>
+
+            <h1 class="hero-stagger hero-stagger-2 font-serif text-5xl md:text-6xl lg:text-7xl leading-[1.05] tracking-tight font-medium text-charcoal">
+              Comodidad que se siente como una <span class="italic font-normal text-[#8C6F5D]">segunda piel</span>
+            </h1>
+
+            <p class="hero-stagger hero-stagger-3 text-base sm:text-lg text-charcoal/75 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+              Lencería diseñada para acompañarte todo el día sin marcar, sin apretar y sin costuras visibles. Suavidad minimalista en tallas reales de la S a la 2XL.
+            </p>
+
+            <div class="hero-stagger hero-stagger-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+              <a href="#coleccion" class="btn-shine w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-charcoal text-white text-sm font-medium tracking-wider uppercase hover:bg-taupe shadow-soft">
+                <span>Ver Colección</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+              <a href="#promos" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full border border-borderSubtle bg-white/80 backdrop-blur-sm text-charcoal text-sm font-medium tracking-wider uppercase hover:border-taupe hover:text-taupe hover:-translate-y-0.5 transition-all">
+                Ver Packs desde S/. 65
+              </a>
+            </div>
+
+            <!-- Subtle social proof / micro-detail -->
+            <div class="hero-stagger hero-stagger-4 pt-3 flex items-center justify-center lg:justify-start gap-6 text-xs text-charcoal/65">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-taupe"></span>
+                <span>Stock disponible</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-sand"></span>
+                <span>Atención personalizada por WhatsApp</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Editorial Image -->
+          <div class="hero-stagger hero-stagger-5 lg:col-span-6 flex justify-center lg:justify-end">
+            <div class="hero-arch-wrap relative w-full max-w-md lg:max-w-lg">
+              <!-- Displaced thin editorial double frame -->
+              <div class="pointer-events-none absolute -top-3 -right-3 sm:-top-4 sm:-right-4 w-full h-full rounded-t-[184px] rounded-b-3xl border border-[#C8B6A6] z-0" aria-hidden="true"></div>
+
+              <!-- Outer editorial arch -->
+              <div class="relative z-10 rounded-t-[180px] rounded-b-3xl overflow-hidden border border-borderSubtle bg-softSand shadow-card aspect-[4/5]">
+                <img
+                  src="assets/img/img1187.jpg"
+                  alt="Colección LIBERELA sin costuras en tonos Beige, Espresso y Blanco"
+                  class="hero-ken-burns w-full h-full object-cover object-top"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-charcoal/20 via-transparent to-transparent pointer-events-none"></div>
+              </div>
+
+              <!-- Glassmorphism floating editorial card -->
+              <div class="animate-float-slow hidden sm:flex items-center gap-4 absolute -bottom-5 -left-6 z-20 bg-white/80 backdrop-blur-md border border-white/60 rounded-2xl px-5 py-3.5 shadow-lg">
+                <div class="w-10 h-10 rounded-full bg-softSand/90 border border-borderSubtle flex items-center justify-center text-taupe font-serif text-lg italic">
+                  L
+                </div>
+                <div>
+                  <p class="text-[11px] uppercase tracking-[0.18em] text-taupe font-semibold">Pack de 3 prendas</p>
+                  <p class="text-sm font-semibold text-charcoal">S/. 165.00 <span class="text-xs font-normal text-charcoal/65">(Ahorras S/. 30)</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INFINITE MARQUEE STRIP ==================== -->
+    <div class="marquee-container bg-[#231F1D] text-[#FAF7F4] py-3.5 overflow-hidden border-y border-charcoal" aria-label="Beneficios destacados">
+      <div class="marquee-track text-[11px] sm:text-xs font-medium tracking-[0.22em] uppercase">
+        <span class="px-6 whitespace-nowrap">SIN AROS NI COSTURAS ✦ INVISIBLE BAJO LA ROPA ✦ TALLAS REALES S A 2XL ✦ PACK 3 x S/. 165 ✦ ENVÍOS A TODO EL PERÚ ✦</span>
+        <span class="px-6 whitespace-nowrap" aria-hidden="true">SIN AROS NI COSTURAS ✦ INVISIBLE BAJO LA ROPA ✦ TALLAS REALES S A 2XL ✦ PACK 3 x S/. 165 ✦ ENVÍOS A TODO EL PERÚ ✦</span>
+        <span class="px-6 whitespace-nowrap" aria-hidden="true">SIN AROS NI COSTURAS ✦ INVISIBLE BAJO LA ROPA ✦ TALLAS REALES S A 2XL ✦ PACK 3 x S/. 165 ✦ ENVÍOS A TODO EL PERÚ ✦</span>
+        <span class="px-6 whitespace-nowrap" aria-hidden="true">SIN AROS NI COSTURAS ✦ INVISIBLE BAJO LA ROPA ✦ TALLAS REALES S A 2XL ✦ PACK 3 x S/. 165 ✦ ENVÍOS A TODO EL PERÚ ✦</span>
+      </div>
+    </div>
+
+    <!-- ==================== BENEFITS BAR ==================== -->
+    <section aria-label="Beneficios principales" class="border-y border-borderSubtle bg-surface/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+          <!-- Benefit 1 -->
+          <div class="flex items-center gap-3.5 reveal-up">
+            <div class="w-11 h-11 rounded-full bg-softSand flex items-center justify-center shrink-0 text-taupe">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-medium text-charcoal">Sin aros ni costuras</p>
+              <p class="text-xs text-charcoal/60">Cero marcas en tu piel</p>
+            </div>
+          </div>
+
+          <!-- Benefit 2 -->
+          <div class="flex items-center gap-3.5 reveal-up" style="transition-delay: 60ms;">
+            <div class="w-11 h-11 rounded-full bg-softSand flex items-center justify-center shrink-0 text-taupe">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-medium text-charcoal">Invisibles bajo la ropa</p>
+              <p class="text-xs text-charcoal/60">Acabado liso y discreto</p>
+            </div>
+          </div>
+
+          <!-- Benefit 3 -->
+          <div class="flex items-center gap-3.5 reveal-up" style="transition-delay: 120ms;">
+            <div class="w-11 h-11 rounded-full bg-softSand flex items-center justify-center shrink-0 text-taupe">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25H12" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-medium text-charcoal">Tallas de la S a 2XL</p>
+              <p class="text-xs text-charcoal/60">Calce anatómico real</p>
+            </div>
+          </div>
+
+          <!-- Benefit 4 -->
+          <div class="flex items-center gap-3.5 reveal-up" style="transition-delay: 180ms;">
+            <div class="w-11 h-11 rounded-full bg-softSand flex items-center justify-center shrink-0 text-taupe">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-medium text-charcoal">Envíos a todo el Perú</p>
+              <p class="text-xs text-charcoal/60">Lima y provincias</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROMOTIONS SECTION ==================== -->
+    <section id="promos" class="py-20 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal-up">
+          <span class="text-xs uppercase tracking-[0.22em] text-taupe font-medium">Promociones Especiales</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-medium text-charcoal mt-3">
+            Arma tu pack a medida
+          </h2>
+          <p class="text-sm sm:text-base text-charcoal/70 mt-3">
+            Combina cualquiera de nuestros 7 modelos, tallas y colores. El descuento se aplica automáticamente en tu bolsa.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+          <!-- Promo 1 -->
+          <div class="bg-surface border border-borderSubtle rounded-3xl p-8 flex flex-col justify-between shadow-soft hover:shadow-card transition-all reveal-up">
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] text-taupe font-medium">Esencial</p>
+              <h3 class="font-serif text-3xl font-medium text-charcoal mt-2">1 prenda</h3>
+              <p class="text-sm text-charcoal/65 mt-2">Ideal para probar la suavidad Liberela por primera vez.</p>
+              <div class="mt-6 pt-6 border-t border-borderSubtle">
+                <span class="text-3xl sm:text-4xl font-semibold text-charcoal">S/. 65.00</span>
+                <span class="text-xs text-charcoal/55 block mt-1">Precio regular por unidad</span>
+              </div>
+            </div>
+            <a href="#coleccion" class="mt-8 inline-flex items-center justify-center w-full py-3.5 rounded-full border border-charcoal text-charcoal text-xs font-medium uppercase tracking-widest hover:bg-charcoal hover:text-white transition-colors">
+              Elegir modelo
+            </a>
+          </div>
+
+          <!-- Promo 2 -->
+          <div class="bg-surface border border-borderSubtle rounded-3xl p-8 flex flex-col justify-between shadow-soft hover:shadow-card transition-all reveal-up" style="transition-delay: 80ms;">
+            <div>
+              <div class="flex items-center justify-between">
+                <p class="text-xs uppercase tracking-[0.2em] text-taupe font-medium">Dúo Perfecto</p>
+                <span class="px-3 py-1 rounded-full bg-softSand text-taupe text-[11px] font-semibold">Ahorras S/. 10</span>
+              </div>
+              <h3 class="font-serif text-3xl font-medium text-charcoal mt-2">Pack de 2</h3>
+              <p class="text-sm text-charcoal/65 mt-2">Combina dos modelos o colores distintos según tu outfit.</p>
+              <div class="mt-6 pt-6 border-t border-borderSubtle">
+                <div class="flex items-baseline gap-2.5">
+                  <span class="text-3xl sm:text-4xl font-semibold text-charcoal">S/. 120.00</span>
+                  <span class="text-sm text-charcoal/40 line-through">S/. 130.00</span>
+                </div>
+                <span class="text-xs text-charcoal/55 block mt-1">S/. 60.00 por prenda</span>
+              </div>
+            </div>
+            <a href="#coleccion" class="mt-8 inline-flex items-center justify-center w-full py-3.5 rounded-full border border-charcoal text-charcoal text-xs font-medium uppercase tracking-widest hover:bg-charcoal hover:text-white transition-colors">
+              Armar pack de 2
+            </a>
+          </div>
+
+          <!-- Promo 3 (Most Popular) -->
+          <div class="relative bg-charcoal text-white rounded-3xl p-8 flex flex-col justify-between shadow-card ring-1 ring-charcoal reveal-up" style="transition-delay: 160ms;">
+            <span class="absolute -top-3.5 right-8 px-4 py-1 rounded-full bg-sand text-charcoal text-[11px] font-semibold uppercase tracking-wider shadow-sm">
+              Más popular
+            </span>
+            <div>
+              <div class="flex items-center justify-between">
+                <p class="text-xs uppercase tracking-[0.2em] text-sand font-medium">Clóset Completo</p>
+                <span class="px-3 py-1 rounded-full bg-white/15 text-sand text-[11px] font-semibold">Ahorras S/. 30</span>
+              </div>
+              <h3 class="font-serif text-3xl font-medium text-white mt-2">Pack de 3</h3>
+              <p class="text-sm text-white/75 mt-2">La combinación favorita para cubrir básicos, encaje y soporte.</p>
+              <div class="mt-6 pt-6 border-t border-white/15">
+                <div class="flex items-baseline gap-2.5">
+                  <span class="text-3xl sm:text-4xl font-semibold text-white">S/. 165.00</span>
+                  <span class="text-sm text-white/45 line-through">S/. 195.00</span>
+                </div>
+                <span class="text-xs text-white/70 block mt-1">Solo S/. 55.00 por prenda</span>
+              </div>
+            </div>
+            <a href="#coleccion" class="mt-8 inline-flex items-center justify-center w-full py-3.5 rounded-full bg-white text-charcoal text-xs font-semibold uppercase tracking-widest hover:bg-sand transition-colors">
+              Armar pack de 3
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE CATALOG ==================== -->
+    <section id="coleccion" class="py-20 sm:py-24 bg-surface/50 border-t border-borderSubtle">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal-up">
+          <div>
+            <span class="text-xs uppercase tracking-[0.22em] text-taupe font-medium">Catálogo Oficial</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-medium text-charcoal mt-2">
+              Nuestra Colección
+            </h2>
+          </div>
+
+          <button type="button" data-open-size-guide class="inline-flex items-center gap-2 self-start md:self-auto px-4 py-2.5 rounded-full border border-borderSubtle bg-surface text-xs font-medium uppercase tracking-wider text-charcoal hover:border-taupe hover:text-taupe transition-colors">
+            <svg class="w-4 h-4 text-taupe" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+            </svg>
+            <span>Guía de Tallas</span>
+          </button>
+        </div>
+
+        <!-- Category Filters -->
+        <div id="category-filters" class="flex flex-wrap items-center gap-2.5 mb-10 reveal-up" role="tablist" aria-label="Filtrar por categoría">
+          <button type="button" data-category="Todos" class="filter-btn active px-5 py-2 rounded-full text-xs font-medium uppercase tracking-wider transition-all">Todos</button>
+          <button type="button" data-category="Básicos" class="filter-btn px-5 py-2 rounded-full text-xs font-medium uppercase tracking-wider transition-all">Básicos</button>
+          <button type="button" data-category="Encaje" class="filter-btn px-5 py-2 rounded-full text-xs font-medium uppercase tracking-wider transition-all">Encaje</button>
+          <button type="button" data-category="Strapless" class="filter-btn px-5 py-2 rounded-full text-xs font-medium uppercase tracking-wider transition-all">Strapless</button>
+          <button type="button" data-category="Soporte" class="filter-btn px-5 py-2 rounded-full text-xs font-medium uppercase tracking-wider transition-all">Soporte</button>
+          <button type="button" data-category="Maternidad" class="filter-btn px-5 py-2 rounded-full text-xs font-medium uppercase tracking-wider transition-all">Maternidad</button>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
+          <!-- Rendered dynamically by js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAYMENT METHODS ==================== -->
+    <section id="pagos" class="py-20 sm:py-24 border-t border-borderSubtle">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal-up">
+          <span class="text-xs uppercase tracking-[0.22em] text-taupe font-medium">Compra Segura</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-medium text-charcoal mt-3">
+            Métodos de Pago
+          </h2>
+          <p class="text-sm sm:text-base text-charcoal/70 mt-3">
+            Elige tu medio favorito al confirmar tu pedido por WhatsApp.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto">
+          <!-- Yape & Plin Card -->
+          <div class="bg-surface border border-borderSubtle rounded-3xl p-8 shadow-soft reveal-up">
+            <div class="flex items-center justify-between mb-6">
+              <div class="flex items-center gap-3">
+                <span class="px-3.5 py-1.5 rounded-full bg-[#742284]/10 text-[#742284] text-xs font-semibold tracking-wide">Yape</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-[#00D1C1]/15 text-[#007D73] text-xs font-semibold tracking-wide">Plin</span>
+              </div>
+              <span class="text-xs text-charcoal/50 uppercase tracking-wider">Inmediato</span>
+            </div>
+
+            <h3 class="font-serif text-2xl font-medium text-charcoal">Transferencia Yape o Plin</h3>
+            <p class="text-sm text-charcoal/65 mt-1.5 mb-6">Copia cualquiera de nuestros números oficiales y envíanos la captura por WhatsApp.</p>
+
+            <div class="space-y-3">
+              <!-- Number 1 -->
+              <div class="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-cream border border-borderSubtle">
+                <div>
+                  <span class="text-[11px] uppercase tracking-wider text-taupe block">Número principal</span>
+                  <span class="text-base font-semibold tracking-wide text-charcoal">991 052 974</span>
+                </div>
+                <button type="button" data-copy="991052974" class="copy-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-charcoal text-white text-xs font-medium hover:bg-taupe transition-colors">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75" />
+                  </svg>
+                  <span>Copiar número</span>
+                </button>
+              </div>
+
+              <!-- Number 2 -->
+              <div class="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-cream border border-borderSubtle">
+                <div>
+                  <span class="text-[11px] uppercase tracking-wider text-taupe block">Número alternativo</span>
+                  <span class="text-base font-semibold tracking-wide text-charcoal">982 807 045</span>
+                </div>
+                <button type="button" data-copy="982807045" class="copy-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-charcoal text-white text-xs font-medium hover:bg-taupe transition-colors">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75" />
+                  </svg>
+                  <span>Copiar número</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Izipay Card -->
+          <div class="bg-surface border border-borderSubtle rounded-3xl p-8 flex flex-col justify-between shadow-soft reveal-up" style="transition-delay: 100ms;">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="px-3.5 py-1.5 rounded-full bg-[#FF4240]/10 text-[#D92D2B] text-xs font-semibold tracking-wide">Izipay</span>
+                <span class="text-xs text-charcoal/50 uppercase tracking-wider">Link de pago</span>
+              </div>
+
+              <h3 class="font-serif text-2xl font-medium text-charcoal">Tarjetas de Crédito y Débito</h3>
+              <p class="text-sm text-charcoal/70 mt-2 leading-relaxed">
+                Aceptamos todas las tarjetas — solicítanos tu link de pago al momento de confirmar tu pedido por WhatsApp.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-2 mt-6">
+                <span class="px-3 py-1.5 rounded-lg bg-cream border border-borderSubtle text-xs font-medium text-charcoal/80">Visa</span>
+                <span class="px-3 py-1.5 rounded-lg bg-cream border border-borderSubtle text-xs font-medium text-charcoal/80">Mastercard</span>
+                <span class="px-3 py-1.5 rounded-lg bg-cream border border-borderSubtle text-xs font-medium text-charcoal/80">American Express</span>
+                <span class="px-3 py-1.5 rounded-lg bg-cream border border-borderSubtle text-xs font-medium text-charcoal/80">Diners Club</span>
+              </div>
+            </div>
+
+            <a href="https://wa.me/51991052974?text=Hola%20LIBERELA%2C%20quisiera%20solicitar%20un%20link%20de%20pago%20Izipay%20para%20mi%20pedido." target="_blank" rel="noopener noreferrer" class="mt-8 inline-flex items-center justify-center gap-2 w-full py-3.5 rounded-full border border-charcoal text-charcoal text-xs font-medium uppercase tracking-widest hover:bg-charcoal hover:text-white transition-colors">
+              <span>Solicitar link de pago</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-charcoal text-white/85 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-white/15">
+        <div>
+          <a href="#inicio" class="font-serif text-3xl tracking-[0.22em] font-medium text-white uppercase">LIBERELA</a>
+          <p class="text-sm text-white/65 mt-3 max-w-xs leading-relaxed">
+            Lencería sin costuras pensada para abrazar tu cuerpo con suavidad, soporte y libertad.
+          </p>
+          <p class="text-xs text-sand mt-4 tracking-wider">liberela.pe</p>
+        </div>
+
+        <div>
+          <h4 class="text-xs uppercase tracking-[0.2em] text-sand font-medium mb-4">Navegación</h4>
+          <ul class="space-y-2.5 text-sm text-white/75">
+            <li><a href="#coleccion" class="hover:text-white transition-colors">Colección</a></li>
+            <li><a href="#promos" class="hover:text-white transition-colors">Promociones</a></li>
+            <li><button type="button" data-open-size-guide class="hover:text-white transition-colors">Guía de Tallas</button></li>
+            <li><a href="#pagos" class="hover:text-white transition-colors">Métodos de Pago</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs uppercase tracking-[0.2em] text-sand font-medium mb-4">Atención al Cliente</h4>
+          <ul class="space-y-2.5 text-sm text-white/75">
+            <li>WhatsApp: <a href="https://wa.me/51991052974" target="_blank" rel="noopener noreferrer" class="hover:text-white underline decoration-white/30">+51 991 052 974</a></li>
+            <li>Yape / Plin: 991 052 974 / 982 807 045</li>
+            <li>Envíos a Lima y todo el Perú</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
+        <p>&copy; <span id="current-year">2026</span> LIBERELA — liberela.pe. Todos los derechos reservados.</p>
+        <p>Comodidad que se siente como una segunda piel.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SIZE GUIDE MODAL ==================== -->
+  <div id="size-guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="size-guide-title">
+    <div id="size-guide-backdrop" class="fixed inset-0 bg-charcoal/50 backdrop-blur-sm transition-opacity"></div>
+
+    <div class="relative bg-surface border border-borderSubtle rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-card z-10 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 pb-5 border-b border-borderSubtle">
+        <div>
+          <span class="text-xs uppercase tracking-[0.2em] text-taupe font-medium">Equivalencias</span>
+          <h3 id="size-guide-title" class="font-serif text-3xl font-medium text-charcoal mt-1">Guía de Tallas</h3>
+        </div>
+        <button id="close-size-guide-btn" type="button" aria-label="Cerrar guía de tallas" class="p-2 rounded-full hover:bg-softSand text-charcoal transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="text-sm text-charcoal/70 mt-4 mb-6">
+        Nuestros diseños son elásticos y se adaptan a tu contorno. Usa tu talla habitual de brasier como referencia:
+      </p>
+
+      <div class="overflow-x-auto rounded-2xl border border-borderSubtle">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-softSand text-charcoal text-xs uppercase tracking-wider">
+              <th class="py-3.5 px-4 font-semibold">Talla Liberela</th>
+              <th class="py-3.5 px-4 font-semibold">Equivalencia Numérica</th>
+              <th class="py-3.5 px-4 font-semibold">Contorno Bajo Busto</th>
+              <th class="py-3.5 px-4 font-semibold">Contorno Busto</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-borderSubtle bg-surface">
+            <tr class="hover:bg-cream/60 transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-charcoal">S</td>
+              <td class="py-3.5 px-4 text-charcoal/80">32B, 32C, 34A</td>
+              <td class="py-3.5 px-4 text-charcoal/70">68 - 74 cm</td>
+              <td class="py-3.5 px-4 text-charcoal/70">82 - 88 cm</td>
+            </tr>
+            <tr class="hover:bg-cream/60 transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-charcoal">M</td>
+              <td class="py-3.5 px-4 text-charcoal/80">34B, 34C, 36A</td>
+              <td class="py-3.5 px-4 text-charcoal/70">75 - 80 cm</td>
+              <td class="py-3.5 px-4 text-charcoal/70">89 - 94 cm</td>
+            </tr>
+            <tr class="hover:bg-cream/60 transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-charcoal">L</td>
+              <td class="py-3.5 px-4 text-charcoal/80">34D, 36B, 36C</td>
+              <td class="py-3.5 px-4 text-charcoal/70">81 - 86 cm</td>
+              <td class="py-3.5 px-4 text-charcoal/70">95 - 101 cm</td>
+            </tr>
+            <tr class="hover:bg-cream/60 transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-charcoal">XL</td>
+              <td class="py-3.5 px-4 text-charcoal/80">36D, 38B, 38C</td>
+              <td class="py-3.5 px-4 text-charcoal/70">87 - 93 cm</td>
+              <td class="py-3.5 px-4 text-charcoal/70">102 - 109 cm</td>
+            </tr>
+            <tr class="hover:bg-cream/60 transition-colors">
+              <td class="py-3.5 px-4 font-semibold text-charcoal">2XL</td>
+              <td class="py-3.5 px-4 text-charcoal/80">38D, 40B, 40C, 40D</td>
+              <td class="py-3.5 px-4 text-charcoal/70">94 - 102 cm</td>
+              <td class="py-3.5 px-4 text-charcoal/70">110 - 118 cm</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-5 p-4 rounded-2xl bg-cream border border-borderSubtle text-xs text-charcoal/75 leading-relaxed">
+        <strong class="text-charcoal">Tip Liberela:</strong> Si estás entre dos tallas y prefieres un ajuste más relajado o tienes copa D+, te recomendamos elegir la talla superior. ¿Dudas? Escríbenos por WhatsApp y te asesoramos al instante.
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CART DRAWER ==================== -->
+  <div id="cart-drawer-container" class="fixed inset-0 z-50 hidden" aria-hidden="true">
+    <!-- Backdrop -->
+    <div id="cart-backdrop" class="fixed inset-0 bg-charcoal/45 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
+
+    <!-- Slide-over Panel -->
+    <aside id="cart-drawer" class="fixed inset-y-0 right-0 w-full max-w-md bg-surface border-l border-borderSubtle shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300 ease-out" role="dialog" aria-modal="true" aria-label="Bolsa de compras">
+      <!-- Header -->
+      <div class="px-6 py-5 border-b border-borderSubtle flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-2xl font-medium text-charcoal">Tu Bolsa</h3>
+          <p id="cart-subtitle" class="text-xs text-charcoal/60 mt-0.5">0 prendas seleccionadas</p>
+        </div>
+        <button id="close-cart-btn" type="button" aria-label="Cerrar bolsa" class="p-2 rounded-full hover:bg-softSand text-charcoal transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Items List -->
+      <div id="cart-items-container" class="flex-1 overflow-y-auto px-6 py-5 space-y-4">
+        <!-- Rendered dynamically by js/app.js -->
+      </div>
+
+      <!-- Summary & Checkout Footer -->
+      <div id="cart-footer" class="border-t border-borderSubtle bg-cream/70 px-6 py-5 space-y-4">
+        <div class="space-y-2 text-sm">
+          <div class="flex items-center justify-between text-charcoal/70">
+            <span>Promo aplicada</span>
+            <span id="cart-promo-label" class="font-medium text-taupe text-xs text-right">—</span>
+          </div>
+          <div id="cart-savings-row" class="hidden items-center justify-between text-taupe text-xs font-medium">
+            <span>Ahorro total en pack</span>
+            <span id="cart-savings-amount">- S/. 0.00</span>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-borderSubtle">
+            <span class="font-medium text-charcoal">Total a pagar</span>
+            <span id="cart-total-amount" class="text-2xl font-semibold text-charcoal">S/. 0.00</span>
+          </div>
+        </div>
+
+        <button id="whatsapp-checkout-btn" type="button" class="w-full inline-flex items-center justify-center gap-2.5 py-4 px-6 rounded-full bg-charcoal text-white text-xs font-semibold uppercase tracking-widest hover:bg-taupe transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.453 3.484 1.328 5l-1.39 5.078 5.203-1.359c1.469.797 3.125 1.219 4.828 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2Zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.312-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125 0-1.484.781-2.219 1.063-2.516.281-.297.609-.375.813-.375.203 0 .406 0 .578.016.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.531-.156.156-.313.328-.141.641.172.313.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.406-.266.688-.156.281.109 1.781.844 2.094 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438Z" />
+          </svg>
+          <span>Finalizar pedido por WhatsApp</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="flex items-center gap-2.5 px-5 py-3 rounded-full bg-charcoal text-white text-xs sm:text-sm font-medium shadow-card">
+      <svg class="w-4 h-4 text-sand shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+      </svg>
+      <span id="toast-message">Listo</span>
+    </div>
+  </div>
+
+  <!-- App Logic -->
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+/* =====================================================
+   LIBERELA — Editorial Boutique Styles
+   ===================================================== */
+
+:root {
+  --bg-cream: #FAF7F4;
+  --surface: #FFFFFF;
+  --border-subtle: #EAE2DA;
+  --charcoal: #231F1D;
+  --taupe: #8C6F5D;
+  --sand: #C8B6A6;
+  --soft-sand: #EFE9E2;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ==================== HERO EDITORIAL TEXTURE & EFFECTS ==================== */
+.hero-editorial-bg {
+  background:
+    radial-gradient(circle at 78% 45%, rgba(232, 221, 210, 0.72) 0%, rgba(242, 235, 227, 0.35) 38%, transparent 68%),
+    radial-gradient(circle at 18% 25%, rgba(242, 235, 227, 0.85) 0%, transparent 55%),
+    linear-gradient(135deg, #FAF7F4 0%, #F2EBE3 100%);
+}
+
+.hero-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+}
+
+/* Primary button shine & lift */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -75%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-shine:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -10px rgba(35, 31, 29, 0.28);
+}
+
+.btn-shine:hover::after {
+  left: 130%;
+}
+
+/* Ken Burns gentle zoom */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+.hero-ken-burns {
+  animation: kenBurnsSlow 14s ease-in-out infinite alternate;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-arch-wrap:hover .hero-ken-burns {
+  transform: scale(1.08);
+}
+
+/* Slow floating animation for glass card */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+/* Staggered fade-up on page load */
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-stagger {
+  opacity: 0;
+  animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-stagger-1 { animation-delay: 0.08s; }
+.hero-stagger-2 { animation-delay: 0.2s; }
+.hero-stagger-3 { animation-delay: 0.34s; }
+.hero-stagger-4 { animation-delay: 0.48s; }
+.hero-stagger-5 { animation-delay: 0.62s; }
+
+/* Infinite CSS Marquee */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Navbar glassmorphism when scrolled */
+#navbar.scrolled {
+  background-color: rgba(250, 247, 244, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: var(--border-subtle);
+  box-shadow: 0 4px 24px -12px rgba(35, 31, 29, 0.08);
+}
+
+/* Category filter pills */
+.filter-btn {
+  background-color: var(--surface);
+  color: rgba(35, 31, 29, 0.72);
+  border: 1px solid var(--border-subtle);
+}
+
+.filter-btn:hover {
+  border-color: var(--taupe);
+  color: var(--charcoal);
+}
+
+.filter-btn.active {
+  background-color: var(--charcoal);
+  color: #FFFFFF;
+  border-color: var(--charcoal);
+}
+
+/* Color swatch ring */
+.color-swatch {
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.color-swatch.active {
+  box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 3.5px var(--charcoal);
+  transform: scale(1.08);
+}
+
+/* Size pills */
+.size-pill {
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface);
+  color: var(--charcoal);
+  transition: all 0.18s ease;
+}
+
+.size-pill:hover:not(:disabled) {
+  border-color: var(--taupe);
+}
+
+.size-pill.active {
+  background-color: var(--charcoal);
+  border-color: var(--charcoal);
+  color: #FFFFFF;
+}
+
+.size-pill:disabled {
+  background-color: var(--soft-sand);
+  color: rgba(35, 31, 29, 0.35);
+  border-color: var(--border-subtle);
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+/* Scroll reveal animations */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Product image subtle zoom on hover */
+.product-card-img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-card:hover .product-card-img {
+  transform: scale(1.03);
+}
+
+/* Toast active state */
+#toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sand);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--taupe);
+}
